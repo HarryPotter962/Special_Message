@@ -1,0 +1,177 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-script: "Great Vibes", cursive;
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Poppins", sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-rose: var(--rose);
+  --color-lilac: var(--lilac);
+  --color-gold: var(--gold);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.14 0.05 275);
+  --foreground: oklch(0.97 0.02 320);
+  --card: oklch(0.22 0.06 280 / 40%);
+  --card-foreground: oklch(0.97 0.02 320);
+  --primary: oklch(0.72 0.22 350);
+  --primary-foreground: oklch(0.14 0.05 275);
+  --secondary: oklch(0.28 0.08 285);
+  --secondary-foreground: oklch(0.97 0.02 320);
+  --muted: oklch(0.25 0.05 280);
+  --muted-foreground: oklch(0.78 0.04 300);
+  --accent: oklch(0.68 0.20 310);
+  --accent-foreground: oklch(0.98 0.01 320);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.22 350);
+  --rose: oklch(0.75 0.20 15);
+  --lilac: oklch(0.75 0.18 300);
+  --gold: oklch(0.86 0.13 90);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: radial-gradient(ellipse at top, oklch(0.20 0.08 285) 0%, oklch(0.10 0.04 275) 55%, oklch(0.04 0.02 270) 100%);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@utility glass {
+  background: linear-gradient(135deg, oklch(1 0 0 / 6%), oklch(1 0 0 / 2%));
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid oklch(1 0 0 / 12%);
+  box-shadow:
+    0 8px 32px oklch(0 0 0 / 40%),
+    inset 0 1px 0 oklch(1 0 0 / 10%);
+}
+
+@utility glass-strong {
+  background: linear-gradient(135deg, oklch(1 0 0 / 10%), oklch(1 0 0 / 4%));
+  backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid oklch(1 0 0 / 18%);
+  box-shadow:
+    0 20px 60px oklch(0 0 0 / 55%),
+    inset 0 1px 0 oklch(1 0 0 / 14%);
+}
+
+@utility text-glow {
+  text-shadow:
+    0 0 20px oklch(0.75 0.20 340 / 60%),
+    0 0 40px oklch(0.65 0.22 310 / 30%);
+}
+
+@utility btn-heart {
+  background: linear-gradient(135deg, oklch(0.72 0.22 350), oklch(0.68 0.20 310));
+  color: oklch(0.99 0.01 320);
+  box-shadow:
+    0 10px 40px oklch(0.72 0.22 350 / 45%),
+    inset 0 1px 0 oklch(1 0 0 / 30%);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+@utility btn-heart-hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 16px 60px oklch(0.72 0.22 350 / 60%),
+    0 0 30px oklch(0.68 0.20 310 / 50%),
+    inset 0 1px 0 oklch(1 0 0 / 40%);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes float-up {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+}
+@keyframes firefly-move {
+  0%   { transform: translate(0, 0); opacity: 0.3; }
+  25%  { transform: translate(40px, -30px); opacity: 1; }
+  50%  { transform: translate(-20px, -60px); opacity: 0.6; }
+  75%  { transform: translate(30px, -20px); opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 0.3; }
+}
+@keyframes heartbeat {
+  /* drop-shadow removed from keyframes — animating filters causes GPU layer repaints */
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.05); }
+}
+@keyframes shooting-star {
+  0% { transform: translate(0, 0) rotate(-30deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(-600px, 300px) rotate(-30deg); opacity: 0; }
+}
+@keyframes petal-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* Promote animated elements to their own compositing layers */
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+.animate-float-up {
+  animation: float-up linear infinite;
+  will-change: transform, opacity;
+}
+.animate-firefly {
+  animation: firefly-move 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.animate-heartbeat {
+  animation: heartbeat 1.4s ease-in-out infinite;
+  will-change: transform;
+  /* Static glow via box-shadow instead of animated drop-shadow */
+  filter: drop-shadow(0 0 30px oklch(0.72 0.22 350 / 75%));
+}
+.animate-shooting-star {
+  animation: shooting-star 3s ease-out infinite;
+  will-change: transform, opacity;
+}
+.animate-petal {
+  animation: petal-fall linear infinite;
+  will-change: transform, opacity;
+}
